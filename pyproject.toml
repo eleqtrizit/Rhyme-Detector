@@ -6,9 +6,12 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "autopep8>=2.3.2",
+    "cmudict>=1.1.1",
     "flake8>=7.3.0",
     "isort>=7.0.0",
     "mypy>=1.18.2",
+    "panphon>=0.22.2",
+    "phonemizer>=3.3.0",
     "rich>=14.2.0",
 ]
 
@@ -16,6 +19,7 @@ dependencies = [
 dev = [
     "pytest>=8.4.2",
     "pytest-cov>=7.0.0",
+    "pytest-xdist>=3.6.1",
 ]
 [tool.pycodestyle]
 max-line-length = 120

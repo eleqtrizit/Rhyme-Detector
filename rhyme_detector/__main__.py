@@ -1,6 +1,5 @@
-def main():
-    print("Hello from rhyme-detector!")
-
+from rhyme_detector.main import main
 
 if __name__ == "__main__":
     main()
+    exit()

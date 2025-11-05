@@ -1,6 +1,6 @@
 # Makefile for heimdall-thinview
 
-.PHONY: help install dev test lint format clean
+.PHONY: help install dev test cov lint format clean
 
 help:  ## Show this help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-15s\033[0m %s\n", $$1, $$2}'
@@ -12,7 +12,10 @@ install-prod:  ## Install with development dependencies
 	uv sync --no-dev
 
 test:  ## Run tests
-	pytest tests/ -v
+	PHONEMIZER_ESPEAK_LIBRARY=/opt/homebrew/Cellar/espeak-ng/1.52.0/lib/libespeak-ng.1.dylib pytest tests/ -v -n auto
+
+cov:  ## Run tests with coverage
+	PHONEMIZER_ESPEAK_LIBRARY=/opt/homebrew/Cellar/espeak-ng/1.52.0/lib/libespeak-ng.1.dylib pytest tests/ -v -n auto --cov=rhyme_detector --cov-report=term-missing --cov-report=html
 
 lint:  ## Run linters
 	flake8 *.py
